@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "sn-calibration"
+version = "0.1.0"
+description = "EVS camera calibration challenge"
+authors = ["EVS <support@evs.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+numpy = ">1.21"
+torch = {version = "2.6.0", source = "pytorch"}
+torchvision = {version = "0.21.0", source = "pytorch"}
+pillow = ">9.0.0"
+tqdm = "4.62.3"
+SoccerNet = ">=0.1.23"
+opencv-python = "4.5.5"
+matplotlib = "3.5.1"
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+priority = "explicit"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
