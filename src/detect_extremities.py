@@ -201,7 +201,9 @@ def synthesize_mask(semantic_mask, disk_radius):
 class SegmentationNetwork:
     def __init__(self, model_file, mean_file, std_file, num_classes=29, width=640, height=360):
         file_path = Path(model_file).resolve()
-        model = nn.DataParallel(deeplabv3_resnet50(pretrained=False, num_classes=num_classes))
+        model = nn.DataParallel(
+            deeplabv3_resnet50(weights=None, num_classes=num_classes)
+        )
         self.init_weight(model, nn.init.kaiming_normal_,
                          nn.BatchNorm2d, 1e-3, 0.1,
                          mode='fan_in')
